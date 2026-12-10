@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>作品集 · 关于小P</title>
+  <link rel="stylesheet" href="css/base.css?v=34">
+  <link rel="stylesheet" href="css/scene.css?v=34">
+  <link rel="stylesheet" href="css/portfolio.css?v=34">
+</head>
+<body>
+  <div class="stage-wrap">
+    <main class="stage" id="stage">
+      <!-- 干净底图（原字已修掉，字用独立图层叠加） -->
+      <img class="scene" src="assets/scenes/clean/05-portfolio.jpg" alt="作品集">
+      <div class="scene-blend"></div>
+
+      <!-- 左上：课堂练习 -->
+      <article class="work-card" data-key="classroom" data-word="课堂练习"
+               data-go="classroom.html" tabindex="0" role="link" aria-label="课堂练习"></article>
+
+      <!-- 右下：课余摸鱼 -->
+      <article class="work-card" data-key="freetime" data-word="课余摸鱼"
+               data-go="freetime.html" tabindex="0" role="link" aria-label="课余摸鱼"></article>
+
+      <!-- 原图白字被切成单个字的透明图层，悬停时逐字显现 -->
+      <div class="text-fx" id="textFx" aria-hidden="true"></div>
+
+      <a class="back-link" data-go="index.html">← 关于小P</a>
+    </main>
+  </div>
+
+  <script src="js/layout.js?v=34"></script>
+  <script src="js/core.js?v=34"></script>
+  <script src="data/text-meta.js?v=34"></script>
+  <script src="js/portfolio.js?v=34"></script>
+</body>
+</html>

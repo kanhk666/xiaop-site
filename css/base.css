@@ -1,0 +1,181 @@
+/* ============================================================
+   关于小P · 共用基础样式（参考图作为整页底图，交互元素精确叠放）
+   ============================================================ */
+:root {
+  --ink: #3a2416;
+  --ink-soft: #5a301e;
+  --cream: #f3ecdb;
+  --paper: #fdfdfb;
+  --orange: #f6661e;
+  --red: #d22400;
+  --navy: #365496;
+  --blue: #2d9bf0;
+  --cyan: #1fd8d4;
+  --pink: #e49ef7;
+  --hotpink: #fa5b46;
+  --yellow: #fcd83c;
+  --green: #8ad71b;
+  --font-hand: "Yuanti SC", "YouYuan", "幼圆", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-title: "Hannotate SC", "Yuanti SC", "YouYuan", "STKaiti", "KaiTi", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --stage-ratio: 1.414;           /* 2435 x 1722 */
+  --line: .3cqw;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #7ad20e;
+  font-family: var(--font-hand);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage-wrap {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #6ccb01;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--stage-ratio);
+  max-height: 100%;
+  max-width: calc(100vh * var(--stage-ratio));
+  overflow: hidden;
+  background: #8ad71b;
+  container-type: size;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+@media (min-aspect-ratio: 1.414/1) {
+  .stage { height: 100%; width: auto; }
+}
+@media (max-aspect-ratio: 1.414/1) {
+  .stage { width: 100%; height: auto; }
+}
+
+/* ---------- 整页底图（参考图） ---------- */
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 让叠加的交互元素融进画面：轻微颗粒 + 边缘柔化 */
+.scene-blend {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.5'/></svg>");
+  opacity: .05;
+  mix-blend-mode: multiply;
+}
+
+/* 页面淡入淡出 */
+.page-veil {
+  position: fixed;
+  inset: 0;
+  background: #8ad71b;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .38s ease;
+}
+.page-veil.is-on { opacity: 1; pointer-events: auto; }
+
+/* 可拖拽 */
+.draggable { cursor: grab; touch-action: none; }
+.draggable.is-dragging { cursor: grabbing; }
+
+/* 从参考图裁出来的“活”元素（位置由 JS 设置） */
+.piece {
+  position: absolute;
+  overflow: hidden;
+  will-change: transform;
+}
+.piece svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+
+/* 透明 cutout（画笔 / 发饰等） */
+.cutout { position: absolute; pointer-events: auto; touch-action: none; }
+.cutout img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+
+/* 返回按钮 */
+.back-link {
+  position: absolute;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  padding: .4em 1em;
+  font-family: var(--font-hand);
+  font-size: 1.1cqw;
+  font-weight: 700;
+  color: var(--ink);
+  background: rgba(253, 253, 251, .92);
+  border: var(--line) solid var(--ink);
+  border-radius: 99em;
+  text-decoration: none;
+  box-shadow: .3cqw .4cqw 0 rgba(58, 36, 22, .35);
+  transition: transform .2s ease, box-shadow .2s ease;
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+}
+.back-link:hover { transform: translate(-.1cqw, -.1cqw); box-shadow: .45cqw .55cqw 0 rgba(58, 36, 22, .4); }
+.back-link:active { transform: translate(.2cqw, .25cqw); box-shadow: .1cqw .15cqw 0 rgba(58, 36, 22, .4); }
+
+.hint {
+  position: absolute;
+  font-size: 1cqw;
+  color: rgba(58, 36, 22, .55);
+  letter-spacing: .06em;
+  pointer-events: none;
+}
+
+/* 调试用：按 D 键显示坐标网格 */
+.debug-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  display: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 0, 255, .35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 0, 255, .35) 1px, transparent 1px);
+  background-size: 5% 5%;
+}
+.debug-grid.is-on { display: block; }
+.debug-coords {
+  position: absolute;
+  z-index: 9001;
+  padding: 2px 6px;
+  font: 12px monospace;
+  color: #fff;
+  background: rgba(0, 0, 0, .65);
+  pointer-events: none;
+  display: none;
+}
+.debug-coords.is-on { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

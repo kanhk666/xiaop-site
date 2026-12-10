@@ -1,0 +1,41 @@
+/* ============================================================
+   作品集（底图 = 图五）：悬停时原文字被盖住，笔画按顺序显现
+   ============================================================ */
+.work-card {
+  position: absolute;
+  z-index: 20;
+  cursor: pointer;
+  outline: none;
+  border-radius: 1cqw;
+  transition: box-shadow .3s ease;
+}
+.work-card:hover, .work-card:focus-visible {
+  box-shadow: 0 0 0 .5cqw rgba(255, 255, 255, .95), 0 0 0 .95cqw rgba(58, 36, 22, .55);
+}
+.work-card:focus-visible { outline: none; }
+
+/* 逐字显现的原图字块 */
+.text-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 28;
+  pointer-events: none;
+}
+.text-char {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  filter: drop-shadow(0 .08cqw .06cqw rgba(58, 36, 22, .22));
+}
+.text-char.is-on {
+  animation: charReveal var(--dur, .55s) cubic-bezier(.3, .8, .3, 1) var(--d, 0s) both;
+}
+@keyframes charReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+.back-link { left: 1.6%; top: 2%; }
+.pf-hint { right: 2%; bottom: 2%; }

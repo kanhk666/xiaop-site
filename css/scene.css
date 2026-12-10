@@ -1,0 +1,50 @@
+/* ============================================================
+   场景层：底图 + 浅白云
+   ============================================================ */
+
+/* 浅白云：一组圆 + 底部横条拼成，半透明白，随风飘 */
+.puff {
+  position: absolute;
+  z-index: 3;
+  opacity: var(--op, .62);
+  pointer-events: none;
+  transform: translate(var(--drift-x, 0px), var(--drift-y, 0px)) scale(var(--float-s, 1));
+  transform-origin: 50% 70%;
+  will-change: transform;
+}
+.puff::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 48%;
+  background: #fff;
+  box-shadow:
+    -38% 14% 0 -8% #fff,
+    40% 10% 0 -6% #fff,
+    -60% 30% 0 -18% #fff,
+    62% 32% 0 -16% #fff,
+    4% 26% 0 -4% #fff;
+}
+
+/* 普通图层：铺满舞台，子元素用百分比定位 */
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 通用热区 */
+.hotspot {
+  position: absolute;
+  cursor: pointer;
+  outline: none;
+}
+
+/* 调试：显示所有热区 */
+body.debug-on .hotspot,
+body.debug-on .animal,
+body.debug-on .nav-cloud,
+body.debug-on .tool {
+  background: rgba(255, 0, 200, .18) !important;
+  box-shadow: inset 0 0 0 .15cqw rgba(255, 0, 200, .9);
+}

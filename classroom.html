@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>课堂练习 · 作品集 · 关于小P</title>
+  <link rel="stylesheet" href="css/base.css?v=34">
+  <link rel="stylesheet" href="css/scene.css?v=34">
+  <link rel="stylesheet" href="css/gallery.css?v=34">
+</head>
+<body data-page="classroom">
+  <div class="stage-wrap">
+    <main class="stage" id="stage">
+      <!-- 整页底图：图二 -->
+      <img class="scene" src="assets/scenes/opt/02-classroom.jpg" alt="课堂练习">
+      <div class="scene-blend"></div>
+
+      <!-- 白云波浪：盖住原来的云边，用轻微起伏的白色重新画一遍 -->
+      <svg class="wave-overlay" id="waveOverlay" viewBox="0 0 2435 1722" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+      <!-- 作品缩略图（与原图位置完全重合，点击可放大） -->
+      <div class="gallery" id="gallery"></div>
+
+      <a class="back-link" data-go="portfolio.html">← 作品集</a>
+      <a class="gallery-next" data-go="freetime.html">课余摸鱼 →</a>
+    </main>
+  </div>
+
+  <div class="viewer" id="viewer" aria-hidden="true" role="dialog" aria-label="图片浏览">
+    <button class="viewer__close" aria-label="关闭">×</button>
+    <button class="viewer__prev" aria-label="上一张">‹</button>
+    <figure class="viewer__frame">
+      <img class="viewer__img" alt="">
+      <figcaption><span class="viewer__caption"></span><span class="viewer__count"></span></figcaption>
+    </figure>
+    <button class="viewer__next" aria-label="下一张">›</button>
+  </div>
+
+  <script src="js/layout.js?v=34"></script>
+  <script src="js/core.js?v=34"></script>
+  <script src="js/gallery.js?v=34"></script>
+</body>
+</html>

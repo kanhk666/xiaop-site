@@ -1,0 +1,84 @@
+{
+ "class": {
+  "word": "课堂练习",
+  "chars": [
+   {
+    "src": "assets/text/class-1.png",
+    "box": [
+     10.26,
+     22.406,
+     7.378,
+     10.975
+    ]
+   },
+   {
+    "src": "assets/text/class-2.png",
+    "box": [
+     19.008,
+     22.406,
+     6.108,
+     10.975
+    ]
+   },
+   {
+    "src": "assets/text/class-3.png",
+    "box": [
+     26.487,
+     22.406,
+     6.39,
+     10.975
+    ]
+   },
+   {
+    "src": "assets/text/class-4.png",
+    "box": [
+     34.207,
+     22.406,
+     4.717,
+     10.975
+    ]
+   }
+  ]
+ },
+ "free": {
+  "word": "课余摸鱼",
+  "chars": [
+   {
+    "src": "assets/text/free-1.png",
+    "box": [
+     59.948,
+     68.643,
+     6.692,
+     10.433
+    ]
+   },
+   {
+    "src": "assets/text/free-2.png",
+    "box": [
+     67.789,
+     68.643,
+     5.825,
+     10.433
+    ]
+   },
+   {
+    "src": "assets/text/free-3.png",
+    "box": [
+     74.783,
+     68.643,
+     6.47,
+     10.433
+    ]
+   },
+   {
+    "src": "assets/text/free-4.png",
+    "box": [
+     82.463,
+     68.643,
+     4.838,
+     10.433
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,134 @@
+/* ============================================================
+   作品页（底图 = 图二 / 图四）
+   - 云边用白色波浪重画，原地轻浮动 + 依次流动
+   - 缩略图与原图位置完全重合，点击放大浏览
+   ============================================================ */
+
+.wave-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+.wave-overlay path { fill: #fff; }
+.wave-overlay circle { fill: #fff; }
+
+.gallery {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+.gallery-item {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  cursor: zoom-in;
+  pointer-events: auto;
+  border-radius: .15cqw;
+  transition: transform .22s ease, box-shadow .22s ease;
+  transform-origin: 50% 50%;
+  outline: none;
+}
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: .15cqw;
+}
+.gallery-item:hover,
+.gallery-item:focus-visible {
+  transform: scale(1.025);
+  box-shadow: 0 0 0 .3cqw #fff, 0 0 0 .6cqw rgba(58, 36, 22, .55);
+  z-index: 12;
+}
+.gallery-item:focus-visible { outline: none; }
+
+.gallery-next {
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+  z-index: 40;
+  padding: .4em 1em;
+  font-size: 1cqw;
+  font-weight: 700;
+  color: var(--ink);
+  background: rgba(253, 253, 251, .92);
+  border: .2cqw solid var(--ink);
+  border-radius: 99em;
+  box-shadow: .25cqw .35cqw 0 rgba(58, 36, 22, .35);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .2s, box-shadow .2s;
+}
+.gallery-next:hover { transform: translate(-.1cqw, -.1cqw); box-shadow: .4cqw .5cqw 0 rgba(58, 36, 22, .4); }
+.back-link { left: 1.6%; top: 2%; }
+
+/* ---------- 浏览模式 ---------- */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  grid-template-columns: 6vw 1fr 6vw;
+  align-items: center;
+  background: rgba(58, 36, 22, .74);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.viewer.is-open { opacity: 1; pointer-events: auto; }
+.viewer__frame {
+  margin: 0;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2vh;
+  transform: scale(.93);
+  transition: transform .32s cubic-bezier(.2, .9, .3, 1.2);
+}
+.viewer.is-open .viewer__frame { transform: scale(1); }
+.viewer__img {
+  max-width: 74vw;
+  max-height: 76vh;
+  border: .55vw solid #fff;
+  border-radius: 1vw;
+  box-shadow: .8vw 1vw 0 rgba(0, 0, 0, .32);
+  background: #fff;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.viewer__img.is-swapping { opacity: 0; transform: scale(.97); }
+.viewer figcaption {
+  display: flex;
+  gap: 1.2vw;
+  align-items: baseline;
+  color: #fff;
+  font-size: 1.15vw;
+}
+.viewer__count { opacity: .7; font-size: .95vw; }
+.viewer__close, .viewer__prev, .viewer__next {
+  border: .2vw solid #fff;
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 3.4vw;
+  height: 3.4vw;
+  font-size: 2vw;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: background .2s, transform .2s;
+}
+.viewer__close:hover, .viewer__prev:hover, .viewer__next:hover { background: rgba(255, 255, 255, .34); transform: scale(1.08); }
+.viewer__close { position: absolute; top: 2vw; right: 2vw; }
+.viewer__prev, .viewer__next { justify-self: center; }

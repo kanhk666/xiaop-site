@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>我 · 关于小P</title>
+  <link rel="stylesheet" href="css/base.css?v=34">
+  <link rel="stylesheet" href="css/scene.css?v=34">
+  <link rel="stylesheet" href="css/me.css?v=34">
+</head>
+<body>
+  <div class="stage-wrap">
+    <main class="stage" id="stage">
+      <!-- 干净底图（动物、图标、工具、发饰、眼睛已修掉） -->
+      <img class="scene" src="assets/scenes/clean/03-me.jpg?v=34" alt="我">
+      <img class="scene scene--cloudbreath" src="assets/scenes/clean/03-me.jpg?v=34" alt="" aria-hidden="true">
+      <div class="scene-blend"></div>
+
+      <div id="pieces" class="layer layer--pieces"></div>
+
+      <!-- 眼睛：从原图裁出的完整眼睛，眨眼 + 随鼠标轻微移动 -->
+      <div class="eye-wrap eye-wrap--l" id="eyeWrapL" aria-hidden="true"></div>
+      <div class="eye-wrap eye-wrap--r" id="eyeWrapR" aria-hidden="true"></div>
+
+      <!-- 画布：把画笔拖过来，图案会慢慢显现 -->
+      <div class="canvas" id="canvas" role="button" tabindex="0" aria-label="画布：把画笔拖过来">
+        <div class="canvas__paper">
+          <svg class="painting" id="painting" viewBox="0 0 300 240" aria-hidden="true">
+            <rect width="300" height="240" fill="#eef6d8"/>
+            <circle cx="238" cy="52" r="26" fill="#fcd83c" stroke="#3a2416" stroke-width="5"/>
+            <path d="M14 186 Q60 150 106 176 Q150 200 198 170 Q246 144 288 168 L288 240 L14 240 Z" fill="#7ad20e" stroke="#3a2416" stroke-width="5"/>
+            <path d="M66 128 A26 26 0 0 1 116 118 A24 24 0 0 1 160 128 L160 142 L66 142 Z" fill="#fff" stroke="#3a2416" stroke-width="5"/>
+            <g transform="translate(160 128)">
+              <path d="M0 62 C-14 62 -21 50 -20 38 C-19 30 -12 25 -6 25 L6 25 C12 25 19 30 20 38 C21 50 14 62 0 62 Z" fill="#f6661e" stroke="#3a2416" stroke-width="5"/>
+              <path d="M-12 26 C-13 15 -7 7 0 5 C7 7 13 15 12 26 Z" fill="#f6661e" stroke="#3a2416" stroke-width="5"/>
+              <path d="M-15 13 L-20 2 L-7 8 Z M15 13 L20 2 L7 8 Z" fill="#f6661e" stroke="#3a2416" stroke-width="5"/>
+              <circle cx="-5" cy="17" r="2.4" fill="#3a2416"/><circle cx="5" cy="17" r="2.4" fill="#3a2416"/>
+              <path d="M0 21 l-2.4 2.4 h4.8 Z" fill="#fa5b46"/>
+              <path d="M-6 27 Q0 32 6 27" fill="none" stroke="#3a2416" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <circle cx="44" cy="206" r="6" fill="#fa5b46"/><circle cx="68" cy="220" r="4.6" fill="#fcd83c"/>
+            <circle cx="258" cy="214" r="5.4" fill="#e49ef7"/><circle cx="236" cy="200" r="4" fill="#2d9bf0"/>
+            <path d="M206 96 l6 -18 l6 18 l18 6 l-18 6 l-6 18 l-6 -18 l-18 -6 Z" fill="#fcd83c" stroke="#3a2416" stroke-width="3"/>
+          </svg>
+          <div class="painting-mask" aria-hidden="true"></div>
+        </div>
+        <span class="canvas__tip">把画笔拖过来 ✎</span>
+      </div>
+
+      <a class="back-link" data-go="index.html">← 关于小P</a>
+    </main>
+  </div>
+
+  <script src="js/layout.js?v=34"></script>
+  <script src="js/core.js?v=34"></script>
+  <script src="data/cutouts.js?v=34"></script>
+  <script src="js/me.js?v=34"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+/* ============================================================
+   我 · 角色页（底图 = 图三）
+   ============================================================ */
+
+/* 两朵白云的呼吸：用同一张底图 + 白云遮罩，轻轻放大缩小 */
+.scene--cloudbreath {
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: 50% 38%;
+  -webkit-mask-image: url("../assets/masks/03-clouds.png?v=4");
+          mask-image: url("../assets/masks/03-clouds.png?v=4");
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  animation: cloudBreath 5.2s ease-in-out infinite;
+}
+@keyframes cloudBreath {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.012); }
+}
+
+/* ---------- 从原图裁出的“活”元素 ---------- */
+.piece { position: absolute; overflow: hidden; will-change: transform; pointer-events: none; }
+.piece svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+
+/* 动物：可点 */
+.p-animal {
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: 50% 85%;
+  transition: transform .24s cubic-bezier(.2, .9, .3, 1.3);
+  outline: none;
+  z-index: 18;
+}
+.p-animal:hover, .p-animal:focus-visible { transform: scale(1.1); }
+.p-animal:focus-visible { filter: drop-shadow(0 0 .35cqw rgba(255, 255, 255, .95)); }
+.p-animal.is-pop { animation: popShrink .5s cubic-bezier(.3, .1, .2, 1); }
+@keyframes popShrink {
+  0%   { transform: scale(1.12); }
+  35%  { transform: scale(.8); }
+  70%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* 小图标 / 右侧小物件：一秒左右晃一次 */
+.p-icon, .p-tool {
+  pointer-events: none;
+  transform-origin: 50% 85%;
+  animation: miniSway 1s ease-in-out infinite;
+}
+.p-tool { animation-name: miniSwaySoft; }
+.p-icon:nth-of-type(2n) { animation-delay: -.3s; }
+.p-icon:nth-of-type(3n) { animation-delay: -.6s; }
+@keyframes miniSway {
+  0%, 100% { transform: rotate(-5deg); }
+  50%      { transform: rotate(5deg); }
+}
+
+/* 花、树、毛球、草这些更小，晃得轻一点 */
+.p-icon { animation-name: miniSwaySoft; }
+@keyframes miniSwaySoft {
+  0%, 100% { transform: rotate(-7deg) translateY(0); }
+  50%      { transform: rotate(7deg) translateY(-.1%); }
+}
+
+/* 耳机：可点，整组一秒晃一次 */
+.p-headphones-sway {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  transform-origin: 50% 85%;
+  animation: miniSwaySoft 1s ease-in-out infinite;
+}
+.p-headphones-sway:hover .p-headphones { transform: scale(1.06); filter: drop-shadow(0 0 .35cqw rgba(255, 255, 255, .9)); }
+.p-headphones {
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 20;
+  transform-origin: 50% 85%;
+  transition: transform .22s cubic-bezier(.2, .9, .3, 1.3), filter .25s;
+  animation: none;
+}
+.p-headphones.is-pop { animation: popShrink .5s cubic-bezier(.3, .1, .2, 1); }
+.p-headphones.is-playing {
+  filter: drop-shadow(0 0 .5cqw rgba(45, 155, 240, .95)) drop-shadow(0 0 1.2cqw rgba(45, 155, 240, .5));
+}
+.p-headphones.is-playing::after {
+  content: "♪ 正在播放《鸟之诗》…";
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  padding: .22em .65em;
+  font-size: .9cqw;
+  white-space: nowrap;
+  color: #fff;
+  background: rgba(45, 155, 240, .92);
+  border-radius: 99em;
+  pointer-events: none;
+}
+
+/* ---------- 带透明的可拖拽元素（画笔、发饰） ---------- */
+.cutout {
+  position: absolute;
+  z-index: 40;
+  cursor: grab;
+  touch-action: none;
+  transform-origin: 50% 50%;
+  transition: filter .2s ease;
+  will-change: left, top;
+}
+.cutout img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.cutout:hover { filter: drop-shadow(0 0 .3cqw rgba(255, 255, 255, .85)); }
+.cutout--brush:hover { transform: scale(1.12) rotate(-4deg); }
+.cutout.is-dragging { cursor: grabbing; filter: drop-shadow(0 .4cqw .8cqw rgba(58, 36, 22, .3)); z-index: 90; }
+.cutout.is-returning { transition: left .4s cubic-bezier(.2, .9, .3, 1.1), top .4s cubic-bezier(.2, .9, .3, 1.1); }
+
+/* 发饰：拖动时不显示白底 */
+.cutout--clip { z-index: 45; }
+.cutout--clip.is-dragging { transform: scale(1.08); }
+
+/* ---------- 眼睛：原图眼睛裁切 + 上眼皮下拉 ---------- */
+.eye-wrap {
+  position: absolute;
+  z-index: 17;
+  pointer-events: none;
+}
+.eye-gaze {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.eye-cut {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* 眼皮容器：只显示眼睛这一小块，皮肤色的上眼皮从上方滑下来 */
+.eye-lid {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+.eye-lid__skin {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: translateY(-104%);
+  animation: eyelidBlink 2s cubic-bezier(.4, 0, .35, 1) infinite;
+  will-change: transform;
+}
+.eye-lid__fill { fill: #e7703a; }
+.eye-lid__lash {
+  fill: none;
+  stroke: rgba(58, 36, 22, .44);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+.eye-wrap--r .eye-lid__skin { animation-delay: .03s; }
+@keyframes eyelidBlink {
+  0%, 8%    { transform: translateY(-104%); }
+  24%, 38%  { transform: translateY(0); }
+  50%, 100% { transform: translateY(-104%); }
+}
+
+/* ---------- 画布 ---------- */
+.canvas {
+  position: absolute;
+  z-index: 24;
+  cursor: pointer;
+  opacity: .97;
+}
+.canvas__paper {
+  position: absolute;
+  inset: 0;
+  background: #fffdf6;
+  border: .4cqw solid #845430;
+  border-radius: .9cqw;
+  outline: .15cqw solid #3a2416;
+  box-shadow: .5cqw .6cqw 0 rgba(58, 36, 22, .24);
+  transform: rotate(-2deg);
+  overflow: hidden;
+}
+/* 纸胶带 */
+.canvas__paper::before {
+  content: "";
+  position: absolute;
+  left: 34%;
+  top: -1.5cqw;
+  width: 32%;
+  height: 2.8cqw;
+  background: rgba(255, 214, 94, .72);
+  border-left: .18cqw dashed rgba(255, 255, 255, .7);
+  border-right: .18cqw dashed rgba(255, 255, 255, .7);
+  transform: rotate(-2deg);
+  z-index: 3;
+  pointer-events: none;
+}
+.painting {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 calc(100% - var(--p-pct, 0%)) 0 0);
+}
+.painting-mask { display: none; }
+.canvas__tip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: .35em .9em;
+  font-size: 1.02cqw;
+  font-weight: 700;
+  color: #7a5a3d;
+  white-space: nowrap;
+  background: rgba(255, 253, 246, .92);
+  border: .12cqw solid rgba(132, 84, 48, .55);
+  border-radius: 99em;
+  pointer-events: none;
+  transition: opacity .4s;
+}
+.canvas.is-done .canvas__tip { opacity: 0; }
+.canvas.is-hot { box-shadow: 0 0 0 .35cqw rgba(255, 255, 255, .9); border-radius: .8cqw; }
+
+.back-link { left: 1.6%; top: 2%; }
+.me-hint { right: 2%; top: 2%; z-index: 50; }

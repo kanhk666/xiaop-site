@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>联系我 · 关于小P</title>
+  <link rel="stylesheet" href="css/base.css?v=34">
+  <link rel="stylesheet" href="css/scene.css?v=34">
+  <link rel="stylesheet" href="css/contact.css?v=34">
+</head>
+<body class="contact-page">
+  <div class="stage-wrap">
+    <main class="stage" id="stage">
+      <!-- 干净底图（听筒和电话线已修掉） -->
+      <img class="scene" src="assets/scenes/clean/06-contact-final.jpg?v=34" alt="联系我">
+      <div class="scene-blend"></div>
+
+      <div id="pieces" class="layer layer--pieces"></div>
+
+      <!-- 电话线：可拖动，阴影跟随 -->
+      <svg class="cord-layer" id="cordLayer" viewBox="0 0 2435 1722" preserveAspectRatio="none" aria-hidden="true">
+        <path class="cord-shadow" id="cordShadow" fill="none"/>
+        <path class="cord" id="cord" fill="none"/>
+      </svg>
+      <div class="cord-plug draggable" id="cordPlug" role="button" tabindex="0" aria-label="电话线插头，可拖到任意处"></div>
+
+      <a class="back-link" data-go="index.html">← 关于小P</a>
+      <p class="hint cord-hint">拖动电话线 →</p>
+    </main>
+  </div>
+
+  <script src="js/layout.js?v=34"></script>
+  <script src="js/core.js?v=34"></script>
+  <script src="data/cutouts.js?v=34"></script>
+  <script src="js/contact.js?v=34"></script>
+</body>
+</html>
