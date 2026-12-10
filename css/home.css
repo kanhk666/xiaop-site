@@ -100,6 +100,7 @@
 .nav-hotspot {
   position: absolute;
   z-index: 35;
+  pointer-events: auto;   /* 父层 .layer 是 pointer-events:none，必须显式打开 */
   border: 0;
   padding: 0;
   background: none;
